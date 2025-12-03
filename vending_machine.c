@@ -1,7 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#define MAX_ITEMS 20
-#define MAX_QUANTITY 10
+#include "vending_machine.h"
 
-const enum label {};
+int checkLabel(labels){
+    char *pLabel = labels;
+    int numLabel = atoi(pLabel+1);
+
+    return (numLabel >= 0 && numLabel < 20);
+}
+
+int main(){
+
+}
