@@ -43,13 +43,10 @@ int checkLabel(label){
 
 float checkPrice(label){
     if (!checkLabel(label)){
-        return 0.0;
+        return -1.0;
     }
-    char *pLabel = label;
-    //skip 'A' and convert to integer
-    int numLabel = atoi(pLabel+1);
-    char *itemPointer = slots[numLabel];;
 
+    return slots[label].price;
 }
 
 int main(){
