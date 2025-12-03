@@ -49,6 +49,10 @@ float checkPrice(label){
     return slots[label].price;
 }
 
+int checkQuantity(label){
+    return quantities[label];
+}
+
 int main(){
 
 }
