@@ -3,6 +3,7 @@
 #include <string.h>
 #include "vending_machine.h"
 
+//seed data
 slot vendingMachine[MAX_ITEMS] = {
     {{"Chips", 1.50}, 8},
     {{"Soda", 1.25}, 10},
@@ -31,13 +32,15 @@ int checkLabel(enum labels label){
 }
 
 float checkPrice(enum labels label){
+    //check if label is not valid
     if (!checkLabel(label)){
         return -1.0;
     }
-    return vendingMachine[label].product.price;  // Fixed typo: vendingMacine -> vendingMachine
-}
+    return vendingMachine[label].product.price;
+
 
 int checkQuantity(enum labels label){
+    //check if label is not valid
     if (!checkLabel(label)){
         return -1;
     }
@@ -45,30 +48,34 @@ int checkQuantity(enum labels label){
 }
 
 item purchase(enum labels label, float money){
+    //not a valid label, quantity is less than 0 or not enough money
     if (!checkLabel(label) || vendingMachine[label].quantity <= 0 || 
         money < vendingMachine[label].product.price) {
         item nullItem = {"", 0.0};
         return nullItem;
     }
-    
+    //subtract 1 from quantity and return product
     vendingMachine[label].quantity -= 1;
     return vendingMachine[label].product;
 }
 
 int restock(enum labels label, item newItem, int quantity) {
+    //check if bad label
     if (!checkLabel(label)) {
         return quantity;
     }
-    
+    //set the label = item newItem
     vendingMachine[label].product = newItem;
+    //new total not considering the max quantity
     int newTotal = vendingMachine[label].quantity + quantity;
     
+    //logic for exceeding max quantity
     if (newTotal > MAX_QUANTITY) {
         int excess = newTotal - MAX_QUANTITY;
         vendingMachine[label].quantity = MAX_QUANTITY;
         return excess;
     }
-    
+    //else set the new total and return 0
     vendingMachine[label].quantity = newTotal;
     return 0;
 }

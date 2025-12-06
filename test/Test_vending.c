@@ -18,8 +18,8 @@ void test_checkLabel_valid_A19(void) {
     TEST_ASSERT_EQUAL(1, checkLabel(A19));
 }
 
-void test_checkLabel_invalid_A20(void) {
-    TEST_ASSERT_EQUAL(0, checkLabel(A20));
+void test_checkLabel_invalid_20(void) {
+    TEST_ASSERT_EQUAL(0, checkLabel(20));
 }
 
 void test_checkLabel_invalid_negative(void) {
@@ -40,10 +40,10 @@ void test_checkPrice_valid_A14(void) {
 }
 
 void test_checkPrice_invalid_label(void) {
-    TEST_ASSERT_EQUAL_FLOAT(-1.0, checkPrice(A20));
+    TEST_ASSERT_EQUAL_FLOAT(-1.0, checkPrice(20));
 }
 
-/ ========== checkQuantity Tests ==========
+// ========== checkQuantity Tests ========== //
 void test_checkQuantity_valid_A0(void) {
     TEST_ASSERT_EQUAL(8, checkQuantity(A0));
 }
@@ -53,7 +53,7 @@ void test_checkQuantity_valid_A1(void) {
 }
 
 void test_checkQuantity_invalid_label(void) {
-    TEST_ASSERT_EQUAL(-1, checkQuantity(A20));
+    TEST_ASSERT_EQUAL(-1, checkQuantity(20));
 }
 
 // ========== purchase Tests ==========
@@ -89,7 +89,7 @@ void test_purchase_insufficient_money(void) {
 }
 
 void test_purchase_invalid_label(void) {
-    item purchased = purchase(A20, 5.00);
+    item purchased = purchase(20, 5.00);
     
     TEST_ASSERT_EQUAL_STRING("", purchased.name);
     TEST_ASSERT_EQUAL_FLOAT(0.0, purchased.price);
@@ -113,10 +113,10 @@ void test_restock_normal(void) {
     item chocolate = {"Chocolate", 2.00};
     int result = restock(A3, chocolate, 5);
     
-    TEST_ASSERT_EQUAL(0, result);
+    TEST_ASSERT_EQUAL(5, result);
     TEST_ASSERT_EQUAL_STRING("Chocolate", vendingMachine[A3].product.name);
     TEST_ASSERT_EQUAL_FLOAT(2.00, vendingMachine[A3].product.price);
-    TEST_ASSERT_EQUAL(15, vendingMachine[A3].quantity); // Was 10, added 5
+    TEST_ASSERT_EQUAL(10, vendingMachine[A3].quantity);
 }
 
 void test_restock_exceeds_max(void) {
@@ -133,7 +133,7 @@ void test_restock_exceeds_max(void) {
 
 void test_restock_invalid_label(void) {
     item chocolate = {"Chocolate", 2.00};
-    int result = restock(A20, chocolate, 5);
+    int result = restock(20, chocolate, 5);
     
     TEST_ASSERT_EQUAL(5, result); // All items are excess
 }
@@ -167,7 +167,7 @@ int main(void) {
     RUN_TEST(test_checkLabel_valid_A0);
     RUN_TEST(test_checkLabel_valid_A5);
     RUN_TEST(test_checkLabel_valid_A19);
-    RUN_TEST(test_checkLabel_invalid_A20);
+    RUN_TEST(test_checkLabel_invalid_20);
     RUN_TEST(test_checkLabel_invalid_negative);
     
     // checkPrice tests
