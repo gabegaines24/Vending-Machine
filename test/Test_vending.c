@@ -5,7 +5,7 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-// ========== checkLabel Tests ==========
+// ========== checkLabel Tests ========== //
 void test_checkLabel_valid_A0(void) {
     TEST_ASSERT_EQUAL(1, checkLabel(A0));
 }
@@ -43,7 +43,7 @@ void test_checkPrice_invalid_label(void) {
     TEST_ASSERT_EQUAL_FLOAT(-1.0, checkPrice(A20));
 }
 
-// ========== checkQuantity Tests ==========
+/ ========== checkQuantity Tests ==========
 void test_checkQuantity_valid_A0(void) {
     TEST_ASSERT_EQUAL(8, checkQuantity(A0));
 }

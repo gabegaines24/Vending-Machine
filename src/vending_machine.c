@@ -3,7 +3,6 @@
 #include <string.h>
 #include "vending_machine.h"
 
-// Global vending machine array
 slot vendingMachine[MAX_ITEMS] = {
     {{"Chips", 1.50}, 8},
     {{"Soda", 1.25}, 10},
@@ -27,61 +26,49 @@ slot vendingMachine[MAX_ITEMS] = {
     {{"Coffee", 2.00}, 7}
 };
 
-// Global vending machine for errors
-slot error[0] = {{"", 0.0} 0};
-
 int checkLabel(enum labels label){
-  return (label >= 0 && label < MAX_ITEMS);
+    return (label >= 0 && label < MAX_ITEMS);
 }
 
 float checkPrice(enum labels label){
-    if (!checkenum labels label(label)){
-      return -1.0;
+    if (!checkLabel(label)){
+        return -1.0;
     }
-
-    return vendingMacine[label].price;
+    return vendingMachine[label].product.price;  // Fixed typo: vendingMacine -> vendingMachine
 }
 
 int checkQuantity(enum labels label){
-    //check if the enum labels label is valid
     if (!checkLabel(label)){
-      return -1
+        return -1;
     }
     return vendingMachine[label].quantity;
 }
 
-item purchase (enum labels label, float money){
-    if (money >= vendingMachine[label].product.price && checkLabel(label) == 1 && vendingMachine[label].quantity > 0){
-      vendingMachine[label].quantity -= 1;
-      return vendingMachine[label].product;
+item purchase(enum labels label, float money){
+    if (!checkLabel(label) || vendingMachine[label].quantity <= 0 || 
+        money < vendingMachine[label].product.price) {
+        item nullItem = {"", 0.0};
+        return nullItem;
     }
-    //if any of the conditions are not properly met the function returns the error slot
-    if (vendingMachine[label].quantity <= 0 || vendingMachine[label].product.price > money || checkLabel(label) == 0){
-      Item nullItem = {"", 0.0};
-      return nullItem;
-    }
+    
+    vendingMachine[label].quantity -= 1;
+    return vendingMachine[label].product;
 }
 
 int restock(enum labels label, item newItem, int quantity) {
-    // Invalid label - all items are excess
     if (!checkLabel(label)) {
         return quantity;
     }
     
-    // Set the new item at this slot
     vendingMachine[label].product = newItem;
-    
-    // Calculate new total
     int newTotal = vendingMachine[label].quantity + quantity;
     
-    // Check if exceeds max
     if (newTotal > MAX_QUANTITY) {
         int excess = newTotal - MAX_QUANTITY;
         vendingMachine[label].quantity = MAX_QUANTITY;
         return excess;
     }
     
-    // Normal case - add all quantity
     vendingMachine[label].quantity = newTotal;
     return 0;
 }
