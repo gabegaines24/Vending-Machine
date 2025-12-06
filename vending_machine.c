@@ -31,12 +31,7 @@ slot vendingMachine[MAX_ITEMS] = {
 slot error[0] = {{"", 0.0} 0};
 
 int checkLabel(enum labels label){
-    char *pLabel = label;
-    //skip 'A' and convert to integer
-    int numLabel = atoi(pLabel+1);
-
-    //compare, return 1 if true
-    return (numLabel >= 0 && numLabel < 20);
+  return (label >= 0 && label < MAX_ITEMS);
 }
 
 float checkPrice(enum labels label){
@@ -44,59 +39,49 @@ float checkPrice(enum labels label){
       return -1.0;
     }
 
-    return slots[label].price;
+    return vendingMacine[label].price;
 }
 
 int checkQuantity(enum labels label){
     //check if the enum labels label is valid
-    valid = checkLabel(label) ? 1 : 0;
-    
-    //if valid return quantity else 1
-    if (valid == 0){             
-      return vendingMachine[label].quantity;
+    if (!checkLabel(label)){
+      return -1
     }
-    
-    else{
-      valid;
-    }
+    return vendingMachine[label].quantity;
 }
 
-item purchase (enum enum labels labels label, float money){
+item purchase (enum labels label, float money){
     if (money >= vendingMachine[label].product.price && checkLabel(label) == 1 && vendingMachine[label].quantity > 0){
       vendingMachine[label].quantity -= 1;
       return vendingMachine[label].product;
     }
     //if any of the conditions are not properly met the function returns the error slot
     if (vendingMachine[label].quantity <= 0 || vendingMachine[label].product.price > money || checkLabel(label) == 0){
-      return error[0].product;
+      Item nullItem = {"", 0.0};
+      return nullItem;
     }
 }
 
-int restock(enum labels label, item, quantity){
-  if (quantity > 0 && checkLabel(label) != 0){
-    if(vendingMachine[label].quantity + quantity > MAX_QUANTITY){
-      //goal here is to take the quantity and subtract the excess, that is the true value that can fit
-      int overload = vendingMachine[label].quantity + quantity;
-      int excess = overload - MAX_QUANTITY;
-      vendingMachine[label].quantity += (quantity - excess);
-      //return the excess amount
-      return excess;
+int restock(enum labels label, item newItem, int quantity) {
+    // Invalid label - all items are excess
+    if (!checkLabel(label)) {
+        return quantity;
     }
-  }  
-  if(checkLabel(label) == 0){
-    return quantity; 
-  }
-
-  if (quantity > 0 && checkLabel(label) != 0){
-    vendingMachine[label].quantity += quantity;
+    
+    // Set the new item at this slot
+    vendingMachine[label].product = newItem;
+    
+    // Calculate new total
+    int newTotal = vendingMachine[label].quantity + quantity;
+    
+    // Check if exceeds max
+    if (newTotal > MAX_QUANTITY) {
+        int excess = newTotal - MAX_QUANTITY;
+        vendingMachine[label].quantity = MAX_QUANTITY;
+        return excess;
+    }
+    
+    // Normal case - add all quantity
+    vendingMachine[label].quantity = newTotal;
     return 0;
-  }
-}
-  
-
-  
-}
-
-int main(){
-  
 }
